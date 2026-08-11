@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 24th Birthday, M. Awais ❤️</title>
+    <style>
+        /* --- PREMIUM THEME & RESET --- */
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #c9184a;
+            --accent: #ffb3c1;
+            --dark-bg: #0a0101;
+            --glass: rgba(255, 255, 255, 0.1);
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0505 0%, #000 100%);
+        }
+
+        /* --- PAGE STRUCTURE --- */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            height: 80vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); text-shadow: 0 0 10px rgba(255,77,109,0.5); }
+        h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        p { line-height: 1.6; font-size: 1.1rem; color: #eee; margin-bottom: 1.5rem; }
+
+        /* --- BUTTONS --- */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+        }
+
+        /* --- PROGRESS INDICATOR --- */
+        .progress-bar {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        /* --- IMAGE STYLES --- */
+        .img-frame {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px;
+            border: 4px solid var(--primary);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px var(--primary);
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .img-frame:hover {
+            transform: rotate(3deg) scale(1.05);
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- CAKE ANIMATION --- */
+        .cake {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            background: #6d4c41;
+            border-radius: 10px 10px 0 0;
+            margin-top: 50px;
+        }
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px; left: 0;
+            width: 150px; height: 40px;
+            background: #f06292;
+            border-radius: 50%;
+        }
+        .candles {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        .candle {
+            width: 8px;
+            height: 30px;
+            background: var(--gold);
+            position: relative;
+        }
+        .flame {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 15px;
+            background: orange;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.1s infinite alternate;
+        }
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+            to { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        /* --- SPECIAL EFFECTS --- */
+        .number-24 {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px var(--primary));
+            cursor: pointer;
+        }
+
+        .letter-content {
+            font-family: 'Cursive', 'Georgia', serif;
+            text-align: left;
+            font-size: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        /* --- HIDDEN MESSAGE --- */
+        #secret-msg {
+            display: none;
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* --- SUCCESS MODAL --- */
+        #mission-modal {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            z-index: 100;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .number-24 { font-size: 4rem; }
+            .img-frame { width: 200px; height: 200px; }
+            .container { height: 85vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="mission-modal">If you are smiling right now, then my mission is complete. ❤️</div>
+
+    <div class="container">
+        
+        <!-- PAGE 1: THE BEGINNING -->
+        <div class="page active" id="page1">
+            <p>A mysterious warmth is in the air...</p>
+            <h1>Someone very special turned 24...</h1>
+            <p>Are you ready to discover your birthday surprise?</p>
+            <button onclick="nextPage()">Begin the Journey ❤️</button>
+        </div>
+
+        <!-- PAGE 2: THE NAME -->
+        <div class="page" id="page2">
+            <h1 id="name-reveal"></h1>
+            <p>Today isn't just another day...</p>
+            <p>Today is the day someone extraordinary was born.</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Continue</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: 24 YEARS -->
+        <div class="page" id="page3">
+            <div class="number-24" id="num24" onclick="unlockSecret()">24</div>
+            <p>24 years of countless memories, experiences, smiles, and moments that made you the incredible person you are today.</p>
+            <p style="font-size: 0.8rem; opacity: 0.6;">(Try tapping the number...)</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Next Chapter</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4: MEMORY 1 -->
+        <div class="page" id="page4">
+            <div class="img-frame">
+                <!-- REPLACE pic1.jpg BELOW -->
+                <img src="pic1.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/250x250?text=Your+Picture+1'">
+            </div>
+            <p>"Every beautiful story is made of little moments..."</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">More Memories</button>
+            </div>
+        </div>
+
+        <!-- PAGE 5: ANOTHER CHAPTER -->
+        <div class="page" id="page5">
+            <div class="img-frame">
+                <!-- REPLACE pic2.jpg BELOW -->
+                <img src="pic2.jpg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/250x250?text=Your+Picture+2'">
+            </div>
+            <p>Celebrating the laughter, the deep conversations, and the special bond that we share.</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Keep Going</button>
+            </div>
+        </div>
+
+        <!-- PAGE 6: ONE MORE MEMORY -->
+        <div class="page" id="page6">
+            <div class="img-frame">
+                <!-- REPLACE pic3.jpg BELOW -->
+                <img src="pic3.jpg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/250x250?text=Your+Picture+3'">
+            </div>
+            <p>Some people become more than just people in our lives; they become our comfort and happiness.</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Open My Letter</button>
+            </div>
+        </div>
+
+        <!-- PAGE 7: THE LETTER -->
+        <div class="page" id="page7">
+            <h2>Dear M. Awais ❤️</h2>
+            <div class="letter-content" id="letter-text">
+                <!-- Text populated by JS -->
+            </div>
+            <div id="hidden-heart" onclick="alert('I promise to always be by your side. ❤️')" style="cursor:pointer; margin-top:10px; display:none;">💖</div>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">Make a Wish</button>
+            </div>
+        </div>
+
+        <!-- PAGE 8: THE WISH -->
+        <div class="page" id="page8">
+            <h2>Make a wish for your 24th year...</h2>
+            <div class="cake" id="birthday-cake">
+                <div class="candles">
+                    <!-- We'll just show 5 candles for design, representing the glow -->
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                </div>
+            </div>
+            <p id="wish-status" style="margin-top: 20px;">Click the button when you're ready.</p>
+            <button id="wish-btn" onclick="makeWish()">Blow Candles & Wish ✨</button>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button id="wish-next" disabled onclick="nextPage()">Next</button>
+            </div>
+        </div>
+
+        <!-- PAGE 9: THE SECRET -->
+        <div class="page" id="page9">
+            <h1>Wait...</h1>
+            <p>There's still something I haven't told you.</p>
+            <button onclick="revealSecret()">Reveal My Secret 💌</button>
+            <p id="secret-msg">"You are the best thing that ever happened to me. Every day with you feels like a gift."</p>
+            <div class="btn-container">
+                <button class="btn-outline" onclick="prevPage()">Back</button>
+                <button onclick="nextPage()">The Final Surprise</button>
+            </div>
+        </div>
+
+        <!-- PAGE 10: FINAL SURPRISE -->
+        <div class="page" id="page10">
+            <h2 id="final-lead">You've reached the end...</h2>
+            <p id="final-sub">But endings aren't always endings...</p>
+            <button id="final-btn" onclick="startCelebration()">One Last Click ❤️</button>
+            
+            <div id="celebration-area" style="display:none;">
+                <h1 style="font-size: 2rem;">HAPPY 24TH BIRTHDAY, M. AWAIS ❤️</h1>
+                <p>May your 24th year be the beginning of something beautiful. You deserve the world.</p>
+                <button onclick="location.reload()">Start Again 🔄</button>
+                <p id="psst" style="margin-top:15px; font-size:0.8rem; cursor:pointer;" onclick="alert('I love you! ❤️')">Psst... click me 👀</p>
+            </div>
+        </div>
+
+        <div class="progress-bar" id="progress">1 / 10</div>
+    </div>
+
+    <script>
+        /* --- STATE MANAGEMENT --- */
+        let currentPage = 1;
+        const totalPages = 10;
+        let secretClicks = 0;
+
+        /* --- PAGE NAVIGATION --- */
+        function updatePage() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            document.getElementById('progress').innerText = `${currentPage} / ${totalPages}`;
+            
+            // Special initialization for specific pages
+            if(currentPage === 2) typeName();
+            if(currentPage === 7) typeLetter();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePage();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePage();
+            }
+        }
+
+        /* --- PAGE 2: NAME REVEAL --- */
+        function typeName() {
+            const name = "M. Awais";
+            const el = document.getElementById('name-reveal');
+            if(el.innerHTML !== "") return;
+            let i = 0;
+            const timer = setInterval(() => {
+                el.innerHTML += name.charAt(i);
+                i++;
+                if(i >= name.length) clearInterval(timer);
+            }, 150);
+        }
+
+        /* --- PAGE 3: UNLOCK SECRET --- */
+        function unlockSecret() {
+            secretClicks++;
+            if(secretClicks === 3) {
+                alert("You found a hidden secret! You are amazing! 🌟");
+            }
+        }
+
+        /* --- PAGE 7: LETTER REVEAL --- */
+        function typeLetter() {
+            const text = `On your 24th birthday, I wanted to tell you how much you mean to me. You are my rock, my joy, and my favorite person. \n\nI wish you a year filled with laughter that makes your stomach hurt, success that exceeds your dreams, and peace that stays in your heart forever. \n\nHappy Birthday, Awais! ❤️`;
+            const el = document.getElementById('letter-text');
+            if(el.innerHTML !== "") return;
+            let i = 0;
+            const timer = setInterval(() => {
+                el.innerHTML += text.charAt(i);
+                i++;
+                if(i >= text.length) {
+                    clearInterval(timer);
+                    document.getElementById('hidden-heart').style.display = 'block';
+                }
+            }, 30);
+        }
+
+        /* --- PAGE 8: CAKE --- */
+        function makeWish() {
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(f => f.style.display = 'none');
+            document.getElementById('wish-status').innerText = "May every beautiful wish you make find its way to you. ✨";
+            document.getElementById('wish-btn').style.display = 'none';
+            document.getElementById('wish-next').disabled = false;
+            confettiBurst();
+        }
+
+        /* --- PAGE 9: SECRET --- */
+        function revealSecret() {
+            document.getElementById('secret-msg').style.display = 'block';
+            confettiBurst();
+        }
+
+        /* --- PAGE 10: CELEBRATION --- */
+        function startCelebration() {
+            document.getElementById('final-lead').style.display = 'none';
+            document.getElementById('final-sub').style.display = 'none';
+            document.getElementById('final-btn').style.display = 'none';
+            document.getElementById('celebration-area').style.display = 'block';
+            
+            // Full screen confetti loop
+            setInterval(confettiBurst, 2000);
+            
+            setTimeout(() => {
+                document.getElementById('mission-modal').style.display = 'block';
+            }, 3000);
+        }
+
+        /* --- BACKGROUND PARTICLES (CANVAS) --- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = Math.random() > 0.5 ? '#ff4d6d' : '#ffb3c1';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                // Draw heart shape
+                const x = this.x, y = this.y, s = this.size;
+                ctx.moveTo(x, y + s / 4);
+                ctx.quadraticCurveTo(x, y, x + s / 2, y);
+                ctx.quadraticCurveTo(x + s, y, x + s, y + s / 4);
+                ctx.quadraticCurveTo(x + s, y + s / 2, x + s / 2, y + s * 0.75);
+                ctx.quadraticCurveTo(x, y + s / 2, x, y + s / 4);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+        function animate
